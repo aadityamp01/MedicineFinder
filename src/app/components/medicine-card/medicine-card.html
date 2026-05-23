@@ -1,0 +1,91 @@
+<div class="medicine-card">
+
+  <!-- TOP -->
+  <div class="card-header">
+
+    <div class="medicine-icon">
+      💊
+    </div>
+
+    <div>
+
+      <h2 class="medicine-name">
+        {{
+          medicine.openfda?.brand_name?.[0]
+          || 'Unknown Medicine'
+        }}
+      </h2>
+
+      <p class="generic-name">
+
+        {{
+          medicine.openfda?.generic_name?.[0]
+          || 'No generic name'
+        }}
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- BODY -->
+
+  <div class="card-body">
+
+    <div class="info-block">
+
+      <h3>Usage</h3>
+
+      <p>
+        {{
+          medicine.indications_and_usage?.[0]
+          || 'No usage information available.'
+        }}
+      </p>
+
+    </div>
+
+    <div class="info-block">
+
+      <h3>Warnings</h3>
+
+      <p>
+        {{
+          medicine.warnings?.[0]
+          || 'No warnings available.'
+        }}
+      </p>
+
+    </div>
+
+    <div class="info-block">
+
+      <h3>Drug Interactions</h3>
+
+      <p>
+        {{
+          medicine.drug_interactions?.[0]
+          || 'No interaction data available.'
+        }}
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="card-footer">
+
+    <button
+      class="favorite-btn"
+      (click)="addFavorite()">
+
+      ❤️ Save Favorite
+
+    </button>
+
+  </div>
+
+</div>

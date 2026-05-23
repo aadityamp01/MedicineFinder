@@ -1,0 +1,114 @@
+<div class="page-container">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+
+    <div class="hero-content">
+
+      <div class="hero-logo">
+
+  <div class="logo-badge">
+    ⚕
+  </div>
+
+  <h1 class="hero-title">
+    Medicine Finder
+  </h1>
+
+</div>
+
+      <p class="hero-subtitle">
+        Search medicines, side effects, drug interactions,
+        and save your favorites instantly.
+      </p>
+
+      
+
+    </div>
+<a routerLink="/favorites" class="favorites-link">
+
+  ❤️ View Favorites
+
+</a>
+  </section>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section">
+
+    <div class="search-wrapper">
+
+      <app-search-bar
+        (search)="onSearch($event)">
+      </app-search-bar>
+
+    </div>
+
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section class="results-section">
+
+    @if (medicineService.medicines().length > 0) {
+
+      <div class="results-header">
+
+        <h2>
+          Search Results
+        </h2>
+
+        <span class="result-count">
+          {{ medicineService.medicines().length }}
+          medicines found
+        </span>
+
+      </div>
+
+      <div class="medicine-grid">
+
+        <app-medicine-card
+
+          *ngFor="
+            let medicine of
+            medicineService.medicines()
+          "
+
+          [medicine]="medicine">
+
+        </app-medicine-card>
+
+      </div>
+
+    }
+
+    @else {
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          🔍
+        </div>
+
+        <h2>
+          No Medicines Found
+        </h2>
+
+        <p>
+          Try searching for medicines like:
+        </p>
+
+        <div class="suggestions">
+
+          <span>Paracetamol</span>
+          <span>Aspirin</span>
+          <span>Ibuprofen</span>
+          <span>Tylenol</span>
+
+        </div>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>
