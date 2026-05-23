@@ -61,7 +61,7 @@ Built using the latest Angular standalone architecture with RxJS, Signals, OpenF
 ## 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-username/medicine-finder.git
+git clone https://github.com/aadityamp01/medicine-finder.git
 ```
 
 ---
